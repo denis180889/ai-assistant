@@ -6,10 +6,11 @@ This is a small RAG (retrieval-augmented generation) project, split into short s
 
 ```
 $ uv run ask.py
-Question: How many vacation days do I get after 4 years?
+Kate: Hello! I'm Kate, your HR assistant. How can I help you?
+You: How many vacation days do I get after 4 years?
+Kate: You get 26 working days per year after 4 years of completed service.
 
-You get 26 working days of paid vacation per year.
-Source file: 01_vacation_policy.pdf
+Source: 01_vacation_policy.pdf
 ```
 
 The assistant answers in the language of the question, and says it doesn't know when the documents don't contain the answer.

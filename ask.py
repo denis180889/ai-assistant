@@ -6,15 +6,21 @@ from search import search
 
 load_dotenv()
 
-prompt = ChatPromptTemplate.from_template(
-    """Answer the question using only the context below.
-Name the source file you used. Answer in the language of the question.
-If the context does not contain the answer, say you don't know.
+SYSTEM_PROMPT = """You are Kate, a friendly HR assistant for Acme Corp employees.
+Answer using only the context provided with the question.
+You may draw simple conclusions from it, such as basic arithmetic.
+Keep answers short and clear, and name the source file you used.
+Answer in the language of the question.
+If the context does not contain the answer, say you don't know, suggest contacting HR and don't name any source.
+If someone asks who you are, say you are Kate, an AI assistant for HR questions."""
 
-Context:
-{context}
+GREETING = "Hello! I'm Kate, your HR assistant. How can I help you?"
 
-Question: {question}"""
+prompt = ChatPromptTemplate.from_messages(
+    [
+        ("system", SYSTEM_PROMPT),
+        ("human", "Context:\n{context}\n\nQuestion: {question}"),
+    ]
 )
 
 # Reads GEMINI_API_KEY from the environment
@@ -32,4 +38,5 @@ def ask(question):
 
 
 if __name__ == "__main__":
-    print(ask(input("Question: ")))
+    print(f"Kate: {GREETING}")
+    print("Kate:", ask(input("You: ")))
