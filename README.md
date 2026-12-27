@@ -2,7 +2,7 @@
 
 Ask questions about a folder of PDF documents and get answers that name their source file.
 
-This is a small RAG (retrieval-augmented generation) project, written without a framework so that each step is easy to follow. The PDFs in `data/` are sample HR and finance policies of a fictional company, Acme Corp.
+This is a small RAG (retrieval-augmented generation) project, split into short scripts so that each step is easy to follow. The PDFs in `data/` are sample HR and finance policies of a fictional company, Acme Corp.
 
 ```
 $ uv run ask.py
@@ -26,6 +26,7 @@ Every question:  question -> embedding -> 5 closest chunks -> answer   (ask.py)
 | Database | Postgres 18 with [pgvector](https://github.com/pgvector/pgvector), in Docker |
 | Database access | SQLAlchemy and psycopg |
 | Reading PDFs | pypdf |
+| Calling the models | LangChain (`langchain-google-genai`) |
 | Embeddings | Gemini `gemini-embedding-2`, 768 dimensions |
 | Answers | Gemini `gemini-3.5-flash-lite` |
 
@@ -91,7 +92,7 @@ To use your own documents, put the PDFs in `data/` and run `uv run ingest.py` ag
 
 ## Troubleshooting
 
-- **`503 UNAVAILABLE`**: the Gemini model is overloaded. Try again later, or change `CHAT_MODEL` in `ask.py`.
+- **`503 UNAVAILABLE`**: the Gemini model is overloaded. Try again later, or change the `model` in `ask.py`.
 - **`429`**: you have reached the free tier's rate limit. Wait a minute and try again.
 - **Connection refused**: the database isn't running. Start it with `docker compose up -d --wait`.
 - **Password authentication failed**: Postgres saves the password when the database is first created, so changing it in `.env` later has no effect. `docker compose down -v` deletes the database and all its data, after which you can repeat setup from step 3.

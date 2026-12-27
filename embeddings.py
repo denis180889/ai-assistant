@@ -1,30 +1,27 @@
 from dotenv import load_dotenv
-from google import genai
-from google.genai import types
+from langchain_google_genai import GoogleGenerativeAIEmbeddings
 
 from models import EMBEDDING_DIM
 
 load_dotenv()
 
-MODEL = "gemini-embedding-2"
-client = genai.Client()
+# Reads GEMINI_API_KEY from the environment
+embedder = GoogleGenerativeAIEmbeddings(
+    model="gemini-embedding-2",
+    output_dimensionality=EMBEDDING_DIM,
+)
 
 
-def embed(text):
-    result = client.models.embed_content(
-        model=MODEL,
-        contents=text,
-        config=types.EmbedContentConfig(output_dimensionality=EMBEDDING_DIM),
+# This model expects the task as a text prefix, so we add it ourselves
+def embed_documents(documents):
+    """Embed a list of (title, text) pairs, many per request."""
+    return embedder.embed_documents(
+        [f"title: {title} | text: {text}" for title, text in documents]
     )
-    return result.embeddings[0].values
-
-
-def embed_document(title, text):
-    return embed(f"title: {title} | text: {text}")
 
 
 def embed_question(question):
-    return embed(f"task: search result | query: {question}")
+    return embedder.embed_query(f"task: search result | query: {question}")
 
 
 def similarity(a, b):
@@ -33,8 +30,12 @@ def similarity(a, b):
 
 if __name__ == "__main__":
     question = embed_question("How many days off do I get?")
-    vacation = embed_document("Vacation Policy", "New employees get 24 vacation days.")
-    travel = embed_document("Travel Policy", "Flights under 6 hours are economy class.")
+    vacation, travel = embed_documents(
+        [
+            ("Vacation Policy", "New employees get 24 vacation days."),
+            ("Travel Policy", "Flights under 6 hours are economy class."),
+        ]
+    )
 
     print("Numbers per embedding:", len(question))
     print("Vacation:", round(similarity(question, vacation), 3))
