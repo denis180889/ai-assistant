@@ -1,6 +1,6 @@
 # AI Assistant
 
-Ask questions about a folder of PDF documents and get answers that name their source file.
+Ask questions about a folder of PDF documents and get answers based on their content.
 
 This is a small RAG (retrieval-augmented generation) project, split into short scripts so that each step is easy to follow. The PDFs in `data/` are sample HR and finance policies of a fictional company, Acme Corp.
 
@@ -8,12 +8,10 @@ This is a small RAG (retrieval-augmented generation) project, split into short s
 $ uv run ask.py
 Kate: Hello! I'm Kate, your HR assistant. How can I help you?
 You: How many vacation days do I get after 4 years?
-Kate: You get 26 working days per year after 4 years of completed service.
-
-Source: 01_vacation_policy.pdf
+Kate: You get 26 working days of vacation per year.
 ```
 
-The assistant answers in the language of the question, and says it doesn't know when the documents don't contain the answer.
+The assistant is called Kate. She answers in English and says she doesn't know when the documents don't contain the answer. You can change her instructions in `SYSTEM_PROMPT` in `ask.py`.
 
 ## How it works
 
