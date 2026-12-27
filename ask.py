@@ -25,13 +25,11 @@ prompt = ChatPromptTemplate.from_messages(
 # Reads GEMINI_API_KEY from the environment
 llm = ChatGoogleGenerativeAI(model="gemini-3.5-flash-lite", timeout=60)
 
+chain = prompt | llm
 
 def ask(question):
     context = "\n\n".join(chunk.content for chunk, distance in search(question))
-    messages = prompt.invoke({"context": context, "question": question})
-    response = llm.invoke(messages)
-    return response.text
-
+    return chain.invoke({"context": context, "question": question}).text
 
 if __name__ == "__main__":
     print(f"Kate: {GREETING}")
